@@ -99,6 +99,22 @@ export type ApiQuizAttempt = {
     is_correct?: boolean;
   }[];
 };
+export type QuizLeaderboard = {
+  participant_count: number;
+  entries: {
+    rank: number;
+    username: string;
+    is_me: boolean;
+    score_percent: number;
+    correct_count: number;
+    total_count: number;
+    completed_attempts: number;
+    completed_at: string;
+  }[];
+};
+export const getQuizLeaderboard = (id: number) =>
+  apiFetch<QuizLeaderboard>(`/study-sets/${id}/leaderboard/`);
+
 export type QuizSetup = {
   format: ApiQuizAttempt["format"];
   count: number;

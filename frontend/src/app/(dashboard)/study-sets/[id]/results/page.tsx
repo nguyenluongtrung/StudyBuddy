@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import QuizLeaderboard from "@/components/classroom/QuizLeaderboard";
 import { useParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useStudySets } from "@/components/classroom/useStudySets";
@@ -149,6 +150,7 @@ export default function ResultsPage() {
         </Link>
         <Link href={`${studySetPath(id)}`}>← Back to Study Set</Link>
       </div>
+      {isApiSetId(id) && <QuizLeaderboard key={id} studySetId={serverSetId(id)} />}
       <div className="review-header">
         <div>
           <h2>

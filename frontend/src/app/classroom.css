@@ -3369,3 +3369,41 @@ button:disabled {
   .dashboard-exam-plan { align-items: flex-start; flex-direction: column; }
   .exam-plan-card-top { flex-direction: column; }
 }
+
+/* Shared study-set quiz rankings */
+.quiz-leaderboard {
+  padding: 24px;
+  background: var(--paper);
+  margin-bottom: 24px;
+}
+.leaderboard-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-top: 12px;
+}
+.leaderboard-heading h2 { margin: 0 0 6px; }
+.leaderboard-heading p { margin: 0; }
+.leaderboard-rules {
+  color: var(--class-muted);
+  font-size: 14px;
+  max-width: 78ch;
+  margin: 16px 0;
+}
+.leaderboard-scroll { overflow-x: auto; }
+.leaderboard-scroll:focus-visible { outline: 3px solid var(--forest); outline-offset: 3px; }
+.leaderboard-table { width: 100%; border-collapse: collapse; text-align: left; }
+.leaderboard-table caption { text-align: left; font-weight: 700; padding: 0 0 12px; }
+.leaderboard-table th,
+.leaderboard-table td { padding: 14px 12px; border-bottom: 1px solid var(--sage); }
+.leaderboard-table thead { background: var(--pale); }
+.leaderboard-table tbody th { overflow-wrap: anywhere; min-width: 120px; }
+.leaderboard-table small { display: block; color: var(--class-muted); white-space: nowrap; }
+.leaderboard-table .leaderboard-me { background: var(--mint); }
+.leaderboard-empty { padding: 16px; background: var(--pale); border-radius: 12px; }
+@media (max-width: 600px) {
+  .quiz-leaderboard { padding: 16px; }
+  .leaderboard-heading { align-items: flex-start; flex-direction: column; }
+  .leaderboard-table th, .leaderboard-table td { padding: 10px 8px; }
+}

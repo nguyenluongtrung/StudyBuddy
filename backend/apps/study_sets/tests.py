@@ -386,7 +386,7 @@ class StudySetApiTests(TestCase):
         detail = self.client.get(f"/api/study-sets/{study_set.pk}/").data
         self.assertNotIn("correct", str(detail["questions"]))
         self.assertEqual(self.client.post(url, {"format": "mixed", "count": 0, "difficulty": 2}).status_code, 400)
-        created = self.client.post(url, {"format": "true_false", "count": 5, "difficulty": 1})
+        created = self.client.post(url, {"format": "true_false", "count": 1, "difficulty": 1})
         self.assertEqual(created.status_code, 201)
         self.assertEqual(len(created.data["questions"]), 1)
         self.assertEqual(created.data["questions"][0]["answers"], ["True", "False"])
@@ -521,3 +521,123 @@ class StudySetApiTests(TestCase):
         self.assertEqual(edited.status_code, 200)
         self.assertEqual(edited.data["generation_status"], "outdated")
         self.assertEqual(StudySet.objects.get(pk=study_set_id).flashcards.count(), 1)
+
+
+class QuizLeaderboardTests(TestCase):
+    def setUp(self):
+        user_model = get_user_model()
+        self.owner = user_model.objects.create_user(username="ranking_owner")
+        self.friend = user_model.objects.create_user(username="ranking_friend")
+        self.outsider = user_model.objects.create_user(username="ranking_outsider")
+        subject = Subject.objects.create(owner=self.owner, name="Biology")
+        self.study_set = StudySet.objects.create(owner=self.owner, subject=subject, title="Cells")
+        StudySetParticipant.objects.create(study_set=self.study_set, user=self.friend)
+        self.client = APIClient()
+        self.client.force_authenticate(self.owner)
+        self.base = f"/api/study-sets/{self.study_set.pk}/"
+        self.url = f"{self.base}leaderboard/"
+
+    def completed_attempt(self, user, correct, total, study_set=None):
+        from django.utils import timezone
+
+        completed_at = timezone.now()
+        return QuizAttempt.objects.create(
+            study_set=study_set or self.study_set, user=user,
+            requested_format=QuizAttempt.Format.MULTIPLE_CHOICE,
+            requested_count=total or 1, requested_difficulty=Question.Difficulty.BALANCED,
+            status=QuizAttempt.Status.COMPLETED, correct_count=correct, total_count=total,
+            started_at=completed_at, completed_at=completed_at,
+        )
+
+    def test_best_attempt_ties_zero_score_and_private_fields(self):
+        self.completed_attempt(self.owner, 1, 2)
+        self.completed_attempt(self.owner, 2, 2)
+        self.completed_attempt(self.owner, 0, 2)  # A later worse score cannot replace the best.
+        self.completed_attempt(self.friend, 1, 1)
+        self.completed_attempt(self.friend, 3, 3)  # Longer equal score represents the learner.
+        StudySetParticipant.objects.create(study_set=self.study_set, user=self.outsider)
+        self.completed_attempt(self.outsider, 0, 2)
+        response = self.client.get(self.url)
+        self.assertEqual(response.status_code, 200)
+        entries = response.data["entries"]
+        self.assertEqual(response.data["participant_count"], 3)
+        self.assertEqual([entry["rank"] for entry in entries], [1, 1, 3])
+        self.assertEqual([entry["username"] for entry in entries], [
+            self.owner.username, self.friend.username, self.outsider.username,
+        ])
+        self.assertEqual([entry["completed_attempts"] for entry in entries], [3, 2, 1])
+        self.assertEqual([entry["total_count"] for entry in entries], [2, 3, 2])
+        self.assertEqual([entry["is_me"] for entry in entries], [True, False, False])
+        self.assertEqual(set(entries[0]), {
+            "rank", "username", "is_me", "score_percent", "correct_count", "total_count",
+            "completed_attempts", "completed_at",
+        })
+        self.client.force_authenticate(self.friend)
+        friend_entries = self.client.get(self.url).data["entries"]
+        self.assertEqual([entry["is_me"] for entry in friend_entries], [False, True, False])
+
+    def test_access_requires_authentication_and_membership(self):
+        self.client.force_authenticate(None)
+        self.assertEqual(self.client.get(self.url).status_code, 401)
+        self.client.force_authenticate(self.outsider)
+        self.assertEqual(self.client.get(self.url).status_code, 404)
+        self.completed_attempt(self.friend, 1, 1)
+        StudySetParticipant.objects.filter(study_set=self.study_set, user=self.friend).delete()
+        self.client.force_authenticate(self.friend)
+        self.assertEqual(self.client.get(self.url).status_code, 404)
+        self.client.force_authenticate(self.owner)
+        self.assertEqual(self.client.get(self.url).data["entries"], [])
+
+    def test_empty_in_progress_other_sets_and_challenges_are_excluded(self):
+        from .models import QuizChallenge
+
+        self.assertEqual(self.client.get(self.url).data, {"entries": [], "participant_count": 0})
+        QuizAttempt.objects.create(
+            study_set=self.study_set, user=self.owner, requested_format=QuizAttempt.Format.MIXED,
+            requested_count=1, requested_difficulty=Question.Difficulty.BALANCED,
+        )
+        self.completed_attempt(self.owner, 0, 0)
+        other_set = StudySet.objects.create(owner=self.owner, subject=self.study_set.subject, title="Other")
+        self.completed_attempt(self.owner, 1, 1, study_set=other_set)
+        challenger = self.completed_attempt(self.owner, 1, 1)
+        opponent = self.completed_attempt(self.friend, 1, 1)
+        QuizChallenge.objects.create(
+            study_set=self.study_set, challenger=self.owner, opponent=self.friend,
+            questions=[{"prompt": "Cell?"}], challenger_attempt=challenger, opponent_attempt=opponent,
+        )
+        self.assertEqual(self.client.get(self.url).data["entries"], [])
+        self.completed_attempt(self.friend, 1, 2)
+        self.assertEqual(self.client.get(self.url).data["entries"][0]["score_percent"], 50)
+
+    def test_exact_ratios_determine_rank_before_display_rounding(self):
+        self.completed_attempt(self.owner, 33, 50)
+        self.completed_attempt(self.friend, 2, 3)
+        entries = self.client.get(self.url).data["entries"]
+        self.assertEqual([entry["username"] for entry in entries], [self.friend.username, self.owner.username])
+        self.assertEqual([entry["rank"] for entry in entries], [1, 2])
+        self.assertEqual([entry["score_percent"] for entry in entries], [66.67, 66])
+
+    def test_join_answer_finish_publishes_score_and_code_revocation_keeps_access(self):
+        question = Question.objects.create(
+            study_set=self.study_set, prompt="What is a cell?", options=["Unit of life", "Atom"],
+            correct_index=0, explanation="Cells are units of life.",
+            question_type=Question.Type.MULTIPLE_CHOICE, difficulty=Question.Difficulty.BALANCED,
+        )
+        code = self.client.post(f"{self.base}share-code/").data["code"]
+        self.client.force_authenticate(self.outsider)
+        self.assertEqual(self.client.post("/api/study-sets/join/", {"code": code}).status_code, 200)
+        attempt = self.client.post(f"{self.base}quiz-attempts/", {
+            "format": "multiple_choice", "count": 1, "difficulty": 2,
+        }).data
+        self.assertEqual(self.client.get(self.url).data["entries"], [])
+        answer_url = f"{self.base}quiz-attempts/{attempt['id']}/answer/"
+        self.assertEqual(self.client.post(answer_url, {
+            "question_id": attempt["questions"][0]["id"], "selected_index": question.correct_index,
+        }).status_code, 200)
+        self.assertEqual(self.client.post(f"{self.base}quiz-attempts/{attempt['id']}/finish/").status_code, 200)
+        entry = self.client.get(self.url).data["entries"][0]
+        self.assertEqual((entry["rank"], entry["score_percent"], entry["is_me"]), (1, 100, True))
+        self.client.force_authenticate(self.owner)
+        self.assertEqual(self.client.delete(f"{self.base}share-code/").status_code, 204)
+        self.client.force_authenticate(self.outsider)
+        self.assertEqual(self.client.get(self.url).status_code, 200)

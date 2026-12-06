@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import QuizLeaderboard from "@/components/classroom/QuizLeaderboard";
 import { useParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useStudySets } from "@/components/classroom/useStudySets";
@@ -177,7 +178,7 @@ export default function StudySetDetailsPage() {
       {isApiSetId(id) && set.isOwner === true && <section className="share-panel outlined-card">
         <div>
           <h2>Study with friends</h2>
-          <p>Give this code to a friend. They can enter it under Join a study set and practice with their own progress. Only you can edit it.</p>
+          <p>Give this code to a friend. They can enter it under Join a study set and practice with their own progress and compare best quiz scores on the leaderboard. Only you can edit it.</p>
         </div>
         {shareCode ? <div className="share-code-row">
           <input aria-label="Sharing code" readOnly value={displayCode} onFocus={(event) => event.currentTarget.select()} />
@@ -189,6 +190,7 @@ export default function StudySetDetailsPage() {
         {shareError && <p className="form-error" role="alert">{shareError}</p>}
         {shareCode && <p className="share-note">Disabling the code stops new joins. Friends who already joined keep access.</p>}
       </section>}
+      {isApiSetId(id) && <QuizLeaderboard key={id} studySetId={serverSetId(id)} />}
       <div className="study-action-grid">
         {isApiSetId(id) && set.questions.length > 0 && <article className="study-action outlined-card">
           <div className="action-art quiz-art"><span>✦</span><small>FRIEND CHALLENGE</small></div>
