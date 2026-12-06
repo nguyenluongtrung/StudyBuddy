@@ -55,6 +55,9 @@ export default function QuizSetupPage() {
     setStartError("");
     try {
       const config = { format, count: [5, 10, 15][length], level };
+      if (!isApiSetId(id) && set && set.questions.length < config.count) {
+        throw new Error(`This local study set has only ${set.questions.length} questions. Choose a shorter quiz or save the set to your account to generate more.`);
+      }
       sessionStorage.setItem(`studybuddy.quizConfig.${id}`, JSON.stringify(config));
       sessionStorage.removeItem(`studybuddy.quizAttempt.${id}`);
       sessionStorage.removeItem(`studybuddy.quizChallenge.${id}`);

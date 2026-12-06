@@ -1,4 +1,5 @@
 import secrets
+from fractions import Fraction
 
 from django.http import FileResponse, Http404
 from django.db import transaction
@@ -10,7 +11,7 @@ from rest_framework.decorators import action
 from rest_framework.parsers import FormParser, JSONParser, MultiPartParser
 from rest_framework.response import Response
 
-from .generation import GenerationFailed, generate_study_content, mark_generation_failed
+from .generation import GenerationFailed, generate_extra_quiz_questions, generate_study_content, mark_generation_failed
 from .models import Flashcard, FlashcardReview, FlashcardReviewSession, FlashcardSchedule, Question, QuizAttempt, QuizAttemptQuestion, QuizChallenge, StudyMaterial, StudySet, StudySetParticipant
 from .serializers import QuizAnswerSerializer, QuizSetupSerializer, StudySetSerializer
 
@@ -68,7 +69,7 @@ class StudySetViewSet(mixins.ListModelMixin, mixins.RetrieveModelMixin, mixins.C
     parser_classes = (JSONParser, FormParser, MultiPartParser)
 
     def get_queryset(self):
-        shared_actions = {"list", "retrieve", "quiz_attempts", "quiz_attempt", "quiz_answer", "quiz_finish", "flashcard_progress", "challenge_players"}
+        shared_actions = {"list", "retrieve", "quiz_attempts", "quiz_attempt", "quiz_answer", "quiz_finish", "flashcard_progress", "challenge_players", "leaderboard"}
         access = Q(owner=self.request.user)
         if self.action in shared_actions:
             access |= Q(memberships__user=self.request.user)
@@ -120,6 +121,48 @@ class StudySetViewSet(mixins.ListModelMixin, mixins.RetrieveModelMixin, mixins.C
         if study_set.owner_id != request.user.id:
             StudySetParticipant.objects.get_or_create(study_set=study_set, user=request.user)
         return Response({"id": study_set.id})
+
+    @action(detail=True, methods=["get"], url_path="leaderboard")
+    def leaderboard(self, request, pk=None):
+        study_set = self.get_object()
+        member_ids = study_set.memberships.values("user_id")
+        # Challenges have their own score visibility rules and do not enter this board.
+        attempts = (study_set.quiz_attempts.filter(
+            Q(user_id=study_set.owner_id) | Q(user_id__in=member_ids),
+            status=QuizAttempt.Status.COMPLETED, total_count__gt=0,
+            challenge_as_challenger__isnull=True, challenge_as_opponent__isnull=True,
+        ).select_related("user").order_by("completed_at", "id"))
+        best = {}
+        counts = {}
+        for attempt in attempts:
+            counts[attempt.user_id] = counts.get(attempt.user_id, 0) + 1
+            previous = best.get(attempt.user_id)
+            # Compare exact ratios: rounding percentages must not create false ties.
+            key = (Fraction(attempt.correct_count, attempt.total_count), attempt.total_count)
+            if previous is None or key > (
+                Fraction(previous.correct_count, previous.total_count), previous.total_count
+            ):
+                best[attempt.user_id] = attempt
+        ordered = sorted(best.values(), key=lambda attempt: (
+            -Fraction(attempt.correct_count, attempt.total_count),
+            attempt.completed_at, attempt.id,
+        ))
+        entries = []
+        previous_score = None
+        rank = 0
+        for position, attempt in enumerate(ordered, start=1):
+            score = Fraction(attempt.correct_count, attempt.total_count)
+            if score != previous_score:
+                rank = position
+            previous_score = score
+            entries.append({
+                "rank": rank, "username": attempt.user.username,
+                "is_me": attempt.user_id == request.user.id,
+                "score_percent": round(float(score) * 100, 2),
+                "correct_count": attempt.correct_count, "total_count": attempt.total_count,
+                "completed_attempts": counts[attempt.user_id], "completed_at": attempt.completed_at,
+            })
+        return Response({"entries": entries, "participant_count": len(entries)})
 
     @action(detail=True, methods=["get"], url_path="challenge-players")
     def challenge_players(self, request, pk=None):
@@ -207,6 +250,13 @@ class StudySetViewSet(mixins.ListModelMixin, mixins.RetrieveModelMixin, mixins.C
             question.question_type != Question.Type.MULTIPLE_CHOICE if config["format"] == QuizAttempt.Format.MIXED else False,
             question.id,
         ))
+        if len(questions) < config["count"]:
+            try:
+                questions.extend(generate_extra_quiz_questions(
+                    study_set, questions, config["count"] - len(questions), int(config["difficulty"]),
+                ))
+            except GenerationFailed as exc:
+                return Response({"detail": str(exc)}, status=status.HTTP_502_BAD_GATEWAY)
         with transaction.atomic():
             attempt = QuizAttempt.objects.create(
                 study_set=study_set, user=request.user, requested_format=config["format"],
@@ -224,14 +274,19 @@ class StudySetViewSet(mixins.ListModelMixin, mixins.RetrieveModelMixin, mixins.C
                         index for index in range(len(question.options)) if index != question.correct_index
                     )
                     QuizAttemptQuestion.objects.create(
-                        attempt=attempt, question=question, position=position,
+                        attempt=attempt, question_id=question.pk, position=position,
                         prompt=f"True or false: {question.prompt} — {question.options[option_index]}",
                         question_type=Question.Type.TRUE_FALSE, difficulty=question.difficulty,
                         options=["True", "False"], correct_index=0 if correct_statement else 1,
                         explanation=question.explanation,
                     )
                 else:
-                    attempt.add_question(question, position)
+                    QuizAttemptQuestion.objects.create(
+                        attempt=attempt, question_id=question.pk, position=position, prompt=question.prompt,
+                        question_type=question.question_type, difficulty=question.difficulty,
+                        options=list(question.options), correct_index=question.correct_index,
+                        explanation=question.explanation,
+                    )
         return Response(serialize_attempt(attempt), status=status.HTTP_201_CREATED)
 
     @action(detail=True, methods=["get"], url_path=r"quiz-attempts/(?P<attempt_id>\d+)")
