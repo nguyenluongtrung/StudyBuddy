@@ -8,6 +8,7 @@ Hướng dẫn cài đặt và chạy app vẫn nằm ở [README.md](../README.
 | Thư mục | Nội dung | Ai cập nhật |
 |---|---|---|
 | [`sprints/`](sprints/) | Kế hoạch, Sprint Review và Retrospective của từng sprint | Trung (Review), Khoa (kế hoạch, Retro) |
+| `product/` | Persona, JTBD, positioning statement | Trung |
 | `diagrams/` | ERD, sơ đồ kiến trúc, sequence diagram (Mermaid) | Thắng |
 | `usability/` | Kịch bản usability test và ghi chép buổi thử | Trung |
 | `metrics/` | Kết quả lệnh `report_metrics` theo ngày | Khoa |
@@ -20,6 +21,7 @@ Thư mục nào chưa có file thì sẽ được tạo trong PR đầu tiên th
 |---|---|---|
 | [sprints/sprint-6-plan.md](sprints/sprint-6-plan.md) | Kế hoạch Sprint 6 (08/12 đến 12/12/2026) | Đã có |
 | `diagrams/erd.md` | ERD các model backend | Ngày 1 Sprint 6 |
+| `product/personas-jtbd.md` | Persona, JTBD, positioning statement | Ngày 2 Sprint 6 |
 | `diagrams/architecture.md` | Kiến trúc và luồng sinh flashcard | Ngày 3 Sprint 6 |
 | `usability/usability-test.md` | Kịch bản thử với người dùng | Ngày 3 Sprint 6 |
 | `metrics/metrics-2026-12-11.md` | Số liệu sau buổi thử | Ngày 4 Sprint 6 |

@@ -2,10 +2,12 @@
 
 ## Mục tiêu
 
-Mỗi người mỗi ngày làm một việc nhỏ trên GitHub: mở một issue, làm một PR, review một PR của bạn.
-Hết 5 ngày, nhóm có số liệu thật cho báo cáo. Sprint có issue và story point, burndown đi theo ngày, PR nào cũng có người review, và có số đo từ người dùng thật.
+Mỗi người mỗi ngày làm một việc nhỏ trên GitHub: mở một issue rồi làm một PR cho issue đó.
+Hết 5 ngày, nhóm có số liệu thật cho báo cáo. Sprint có issue và story point, burndown đi theo ngày, và có số đo từ người dùng thật.
 
 Không làm tính năng lớn. Mỗi việc mất khoảng 1 đến 2 giờ.
+
+**Không việc nào phải chờ người khác.** Mỗi người làm xong phần của mình là xong ngày đó, kể cả khi bạn khác chưa làm.
 
 ## Phân vai (đề xuất, nhóm chốt lại)
 
@@ -17,22 +19,23 @@ Không làm tính năng lớn. Mỗi việc mất khoảng 1 đến 2 giờ.
 
 ## Luật chung
 
-1. Việc nào cũng bắt đầu bằng một issue có user story, acceptance criteria và story point (1, 2, 3 hoặc 5).
+1. Việc nào cũng bắt đầu bằng một issue có user story, acceptance criteria và story point (1, 2, 3 hoặc 5). Story point ghi ngay trong nội dung issue. Có label `sp:*` rồi thì gắn thêm.
 2. Nhánh đặt tên `<loại>/<số-issue>-<mô-tả>`, ví dụ `docs/14-erd-diagram`.
 3. PR ghi `Closes #<số>` để issue tự đóng khi merge.
-4. Không tự merge PR của mình. Phải có ít nhất 1 người khác approve.
-5. Không commit `.env` hay API key. Trong `.env.example`, ô key để trống.
-6. Cuối ngày kéo thẻ trên board sang đúng cột.
+4. Một việc tính là xong khi PR đã mở và đạt acceptance criteria của issue. Không cần chờ merge.
+5. Review là việc phụ: ai rảnh thì review PR của bạn. PR mở quá 24 giờ mà chưa ai review thì người viết tự merge và comment "merge không review" để cuối sprint đếm được.
+6. Không commit `.env` hay API key. Trong `.env.example`, ô key để trống.
+7. Cuối ngày kéo thẻ trên board sang đúng cột.
 
 ## Tổng quan 5 ngày
 
 | Ngày | Trung (PO) | Thắng (Dev) | Khoa (SM) |
 |---|---|---|---|
-| 1 · 08/12 | Viết 5 đến 7 issue user story cho backlog | Issue + PR: ERD bằng Mermaid trong `docs/` | Dựng board, milestone, label, template issue và PR |
-| 2 · 09/12 | Review PR, chốt ưu tiên, gán story point | Issue + PR: test cho app `subjects` | Issue + PR: GitHub Actions chạy test backend |
-| 3 · 10/12 | Issue + PR: kịch bản usability test trong `docs/` | Issue + PR: sơ đồ kiến trúc và sequence diagram | Issue + PR: lệnh `report_metrics` đếm số liệu |
-| 4 · 11/12 | Cho 2 người dùng thử app, ghi kết quả thành issue | Cho 2 người dùng thử app, ghi kết quả thành issue | Cho 2 người dùng thử app, rồi chạy `report_metrics` |
-| 5 · 12/12 | Sprint Review: ghi lại việc đã xong | Sửa 1 lỗi nhỏ tìm được khi thử | Retrospective, cập nhật burndown và velocity |
+| 1 · 08/12 | Viết 5 đến 7 issue user story, gán story point | Issue + PR: ERD bằng Mermaid | Dựng board, milestone, label, template issue và PR |
+| 2 · 09/12 | Issue + PR: persona và JTBD | Issue + PR: test cho app `subjects` | Issue + PR: GitHub Actions chạy test backend |
+| 3 · 10/12 | Issue + PR: kịch bản usability test | Issue + PR: sơ đồ kiến trúc và sequence diagram | Issue + PR: lệnh `report_metrics` đếm số liệu |
+| 4 · 11/12 | Cho 2 người dùng thử app, ghi kết quả thành issue | Cho 2 người dùng thử app, ghi kết quả thành issue | Cho 2 người dùng thử app, chạy `report_metrics` |
+| 5 · 12/12 | Sprint Review | Sửa 1 lỗi nhỏ | Retrospective, cập nhật burndown và velocity |
 
 ## Chi tiết từng ngày
 
@@ -43,29 +46,27 @@ Khoa:
 - Tạo milestone `Sprint 6` cho 08/12 đến 12/12.
 - Thêm label `sp:1`, `sp:2`, `sp:3`, `sp:5`, `docs`, `test`, `ci`, `usability`.
 - Issue + PR: thêm `.github/ISSUE_TEMPLATE/user-story.md` và `.github/pull_request_template.md`.
-- Xong khi template hiện ra lúc tạo issue mới và PR có 1 người approve.
 
 Trung:
-- Viết 5 đến 7 issue dạng "Là <persona>, tôi muốn <việc>, để <lợi ích>", kèm acceptance criteria. Lấy từ persona và JTBD của phần 1.
+- Viết 5 đến 7 issue dạng "Là <persona>, tôi muốn <việc>, để <lợi ích>", kèm acceptance criteria và story point. Lấy từ persona và JTBD của phần 1.
 - Đưa cả 3 mục backlog còn tồn vào: OCR cho PDF scan, chia sẻ set lưu ở trình duyệt, chuyển dữ liệu cũ lên API.
-- Gán milestone `Sprint 6` cho các issue làm trong tuần này.
+- Xếp các issue theo thứ tự ưu tiên (ghi số thứ tự trong tiêu đề hoặc trong nội dung).
 
 Thắng:
 - Issue + PR: viết `docs/diagrams/erd.md`, vẽ ERD bằng Mermaid từ `backend/apps/*/models.py` (StudySet, Question, Flashcard, QuizAttempt, QuizChallenge, ExamPlan, Subject…).
 - Hình này dùng luôn cho phần 2.
 
-### Ngày 2 (09/12): chất lượng code
+### Ngày 2 (09/12): sản phẩm và chất lượng code
 
 Khoa:
 - Issue + PR: viết `.github/workflows/backend-tests.yml` chạy `python manage.py test` với service Postgres, cấu hình giống `docker-compose.yml`.
 - Thêm một bước kiểm tra `GEMINI_API_KEY` trong `.env.example` phải để trống. Bước này giảm rủi ro R2 (lộ key).
-- Xong khi PR có dấu tích xanh.
 
 Thắng:
 - Issue + PR: viết `backend/apps/subjects/tests.py`, vì app này chưa có test. Khoảng 3 đến 4 test: tạo subject, xem danh sách, không xem được subject của người khác.
 
 Trung:
-- Review 2 PR trên. Sắp lại thứ tự backlog và gán story point cho issue còn thiếu.
+- Issue + PR: viết `docs/product/personas-jtbd.md` gồm persona chính, JTBD và positioning statement của StudyBuddy. Dùng lại nội dung phần 1 của báo cáo.
 
 ### Ngày 3 (10/12): tài liệu và số liệu
 
@@ -77,28 +78,34 @@ Thắng:
 - Issue + PR: viết `docs/diagrams/architecture.md` (Next.js gọi Django REST, Django dùng PostgreSQL và gọi Gemini), thêm một sequence diagram cho luồng tạo study set rồi Gemini sinh flashcard.
 
 Trung:
-- Issue + PR: viết `docs/usability/usability-test.md` gồm 3 đến 4 nhiệm vụ cho người thử (đăng ký, tạo study set từ ghi chú, làm quiz, chia sẻ cho bạn) và vài câu hỏi sau buổi thử.
+- Issue + PR: viết `docs/usability/usability-test.md`. Lấy 4 nhiệm vụ ở ngày 4 làm khung, thêm lời dẫn cho người thử và vài câu hỏi sau buổi thử.
 
 ### Ngày 4 (11/12): thử với người dùng thật
 
-Cả 3 người:
-- Mỗi người mời 2 người thử app theo `docs/usability/usability-test.md`, tổng cộng 6 người.
-- Mỗi vấn đề gặp phải ghi thành 1 issue có label `usability`: nhiệm vụ nào, người thử đã làm gì, kết quả ra sao.
-- Ghi đúng những gì đã xảy ra. Có ít người thử hơn dự kiến thì ghi đúng số người.
+Cả 3 người làm riêng, không cần chờ nhau. Mỗi người mời 2 người thử app, tổng cộng 6 người. Người thử làm 4 nhiệm vụ:
+
+1. Đăng ký tài khoản và đăng nhập.
+2. Tạo một study set từ ghi chú hoặc file của mình, chờ app sinh flashcard và quiz.
+3. Ôn flashcard một lượt rồi làm một bài quiz.
+4. Lấy mã chia sẻ và gửi cho người khác tham gia study set.
+
+Mỗi vấn đề gặp phải ghi thành 1 issue có label `usability`: nhiệm vụ nào, người thử đã làm gì, kết quả ra sao.
+Ghi đúng những gì đã xảy ra. Có ít người thử hơn dự kiến thì ghi đúng số người.
 
 Khoa làm thêm:
-- Chạy `report_metrics` sau buổi thử, lưu kết quả vào `docs/metrics/metrics-2026-12-11.md` qua một PR.
+- Chạy `report_metrics` sau buổi thử (chạy từ nhánh của mình nếu PR ngày 3 chưa merge), lưu kết quả vào `docs/metrics/metrics-2026-12-11.md` qua một PR.
 
 ### Ngày 5 (12/12): Review và Retrospective
 
 Thắng:
-- Chọn 1 issue `usability` dễ nhất, sửa và mở PR.
+- Chọn 1 issue `usability` do chính mình ghi ở ngày 4, sửa và mở PR. Không có thì lấy 1 mục nhỏ trong backlog.
 
 Trung:
-- Viết Sprint Review trong `docs/sprints/sprint-6-review.md`: issue đã xong, issue chưa xong, quyết định cho sprint sau.
+- Viết Sprint Review trong `docs/sprints/sprint-6-review.md` theo trạng thái board lúc viết: issue đã xong, issue chưa xong, quyết định cho sprint sau.
 
 Khoa:
-- Viết Retrospective trong `docs/sprints/sprint-6-retro.md` theo 3 mục: giữ lại, bỏ đi, thử mới. Lấy ý kiến cả nhóm.
+- Mở 1 issue "Retro Sprint 6". Mỗi người comment 3 dòng: giữ lại, bỏ đi, thử mới.
+- Viết `docs/sprints/sprint-6-retro.md` từ các comment đó. Ai chưa comment thì ghi "chưa có ý kiến", không chờ.
 - Vẽ lại burndown và velocity bằng số issue và story point thật của Sprint 6.
 
 ## Báo cáo dùng được gì từ sprint này
@@ -110,6 +117,6 @@ Khoa:
 | Burndown, Velocity | Story point theo ngày của Sprint 6, khỏi phải suy ra từ PR |
 | Risk Management | R2 có biện pháp thật (CI chặn key), R5 giảm vì việc chia đều cho 3 người |
 | Child Stories & Analytics, Measuring Success | Số đếm từ `report_metrics` và kết quả 6 người thử |
-| Lessons Learned | Ghi chép retro thật |
+| Lessons Learned | Ghi chép retro thật, số PR được review và số PR "merge không review" |
 | Phần 2 | ERD, kiến trúc, sequence diagram |
-| Phần 1 | Kết quả usability test để kiểm giả thuyết |
+| Phần 1 | Persona, JTBD, và kết quả usability test để kiểm giả thuyết |
