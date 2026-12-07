@@ -22,6 +22,8 @@ docker compose up --build
 
 Set `GEMINI_API_KEY` in `backend/.env` before creating AI study activities. `GEMINI_MODEL` defaults to `gemini-3.5-flash-lite`. Keep the key on the backend only. Check your project's tier and limits in Google AI Studio; the model has free-tier input and output within those limits. Google's free-tier terms allow submitted content to be used to improve its products, so review that before uploading private notes.
 
+Set `DJANGO_SECRET_KEY` in `backend/.env` using the command from `backend/.env.example`. If left empty, a development-only key is used while `DJANGO_DEBUG=true`, and the app refuses to start when `DJANGO_DEBUG=false`.
+
 In another terminal, run the first migration and create an admin user:
 
 ```bash
