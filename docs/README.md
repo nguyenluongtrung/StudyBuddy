@@ -1,0 +1,35 @@
+# Tài liệu dự án StudyBuddy
+
+Thư mục này chứa tài liệu quản lý dự án và thiết kế: kế hoạch sprint, sơ đồ, kịch bản thử nghiệm và số liệu.
+Hướng dẫn cài đặt và chạy app vẫn nằm ở [README.md](../README.md) ngoài thư mục gốc.
+
+## Cấu trúc
+
+| Thư mục | Nội dung | Ai cập nhật |
+|---|---|---|
+| [`sprints/`](sprints/) | Kế hoạch, Sprint Review và Retrospective của từng sprint | Trung (Review), Khoa (kế hoạch, Retro) |
+| `diagrams/` | ERD, sơ đồ kiến trúc, sequence diagram (Mermaid) | Thắng |
+| `usability/` | Kịch bản usability test và ghi chép buổi thử | Trung |
+| `metrics/` | Kết quả lệnh `report_metrics` theo ngày | Khoa |
+
+Thư mục nào chưa có file thì sẽ được tạo trong PR đầu tiên thêm file vào đó.
+
+## Danh sách tài liệu
+
+| File | Mô tả | Trạng thái |
+|---|---|---|
+| [sprints/sprint-6-plan.md](sprints/sprint-6-plan.md) | Kế hoạch Sprint 6 (08/12 đến 12/12/2026) | Đã có |
+| `diagrams/erd.md` | ERD các model backend | Ngày 1 Sprint 6 |
+| `diagrams/architecture.md` | Kiến trúc và luồng sinh flashcard | Ngày 3 Sprint 6 |
+| `usability/usability-test.md` | Kịch bản thử với người dùng | Ngày 3 Sprint 6 |
+| `metrics/metrics-2026-12-11.md` | Số liệu sau buổi thử | Ngày 4 Sprint 6 |
+| `sprints/sprint-6-review.md` | Sprint Review | Ngày 5 Sprint 6 |
+| `sprints/sprint-6-retro.md` | Retrospective | Ngày 5 Sprint 6 |
+
+Thêm file mới thì thêm một dòng vào bảng trên trong cùng PR.
+
+## Quy ước
+
+- Viết bằng Markdown. Sơ đồ dùng khối ` ```mermaid ` để GitHub vẽ trực tiếp.
+- Tên file viết thường, nối bằng dấu gạch ngang, ví dụ `sprint-7-plan.md`.
+- Không ghi API key, mật khẩu hay dữ liệu cá nhân của người thử vào tài liệu.
