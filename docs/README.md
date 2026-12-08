@@ -8,6 +8,7 @@ Hướng dẫn cài đặt và chạy app vẫn nằm ở [README.md](../README.
 | Thư mục | Nội dung | Ai cập nhật |
 |---|---|---|
 | [`sprints/`](sprints/) | Kế hoạch, Sprint Review và Retrospective của từng sprint | Trung (Review), Khoa (kế hoạch, Retro) |
+| [`process/`](process/) | Cách nhóm làm việc: Definition of Done, team charter | Khoa |
 | `product/` | Persona, JTBD, positioning statement | Trung |
 | `diagrams/` | ERD, sơ đồ kiến trúc, sequence diagram (Mermaid) | Thắng |
 | `usability/` | Kịch bản usability test và ghi chép buổi thử | Trung |
@@ -20,6 +21,9 @@ Thư mục nào chưa có file thì sẽ được tạo trong PR đầu tiên th
 | File | Mô tả | Trạng thái |
 |---|---|---|
 | [sprints/sprint-6-plan.md](sprints/sprint-6-plan.md) | Kế hoạch Sprint 6 (08/12 đến 12/12/2026) | Đã có |
+| [process/definition-of-done.md](process/definition-of-done.md) | Definition of Done của nhóm | Đã có |
+| `process/team-charter.md` | Team charter: mục tiêu, vai trò, cách làm việc | Ngày 3 Sprint 6 |
+| `metrics/burndown.md` | Burndown và velocity tính từ issue trên GitHub | Ngày 4 Sprint 6 |
 | `diagrams/erd.md` | ERD các model backend | Ngày 1 Sprint 6 |
 | `product/personas-jtbd.md` | Persona, JTBD, positioning statement | Ngày 2 Sprint 6 |
 | `diagrams/architecture.md` | Kiến trúc và luồng sinh flashcard | Ngày 3 Sprint 6 |

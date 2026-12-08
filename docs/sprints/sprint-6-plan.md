@@ -31,11 +31,11 @@ Không làm tính năng lớn. Mỗi việc mất khoảng 1 đến 2 giờ.
 
 | Ngày | Trung (PO) | Thắng (Dev) | Khoa (SM) |
 |---|---|---|---|
-| 1 · 08/12 | Viết 5 đến 7 issue user story, gán story point | Issue + PR: ERD bằng Mermaid | Dựng board, milestone, label, template issue và PR |
-| 2 · 09/12 | Issue + PR: persona và JTBD | Issue + PR: test cho app `subjects` | Issue + PR: GitHub Actions chạy test backend |
-| 3 · 10/12 | Issue + PR: kịch bản usability test | Issue + PR: sơ đồ kiến trúc và sequence diagram | Issue + PR: lệnh `report_metrics` đếm số liệu |
-| 4 · 11/12 | Cho 2 người dùng thử app, ghi kết quả thành issue | Cho 2 người dùng thử app, ghi kết quả thành issue | Cho 2 người dùng thử app, chạy `report_metrics` |
-| 5 · 12/12 | Sprint Review | Sửa 1 lỗi nhỏ | Retrospective, cập nhật burndown và velocity |
+| 1 · 08/12 | Viết 5 đến 7 issue user story, gán story point | Issue + PR: ERD bằng Mermaid | Dựng board, milestone, label, template issue và PR · GitHub Actions chạy test backend |
+| 2 · 09/12 | Issue + PR: persona và JTBD | Issue + PR: test cho app `subjects` | Issue + PR: GitHub Actions build frontend · Issue + PR: Definition of Done |
+| 3 · 10/12 | Issue + PR: kịch bản usability test | Issue + PR: sơ đồ kiến trúc và sequence diagram | Issue + PR: lệnh `report_metrics` kèm test · Issue + PR: team charter |
+| 4 · 11/12 | Cho 2 người dùng thử app, ghi kết quả thành issue | Cho 2 người dùng thử app, ghi kết quả thành issue | Cho 2 người dùng thử app, chạy `report_metrics` · Issue + PR: script tính burndown từ issue |
+| 5 · 12/12 | Sprint Review | Sửa 1 lỗi nhỏ | Retrospective, cập nhật burndown và velocity, bảng số liệu PR |
 
 ## Chi tiết từng ngày
 
@@ -46,6 +46,7 @@ Khoa:
 - Tạo milestone `Sprint 6` cho 08/12 đến 12/12.
 - Thêm label `sp:1`, `sp:2`, `sp:3`, `sp:5`, `docs`, `test`, `ci`, `usability`.
 - Issue + PR: thêm `.github/ISSUE_TEMPLATE/user-story.md` và `.github/pull_request_template.md`.
+- Issue + PR: viết `.github/workflows/backend-tests.yml` chạy `python manage.py test` với service Postgres, cấu hình giống `docker-compose.yml`. Thêm một bước kiểm tra `GEMINI_API_KEY` trong `.env.example` phải để trống. Bước này giảm rủi ro R2 (lộ key). Việc này làm sớm từ ngày 2.
 
 Trung:
 - Viết 5 đến 7 issue dạng "Là <persona>, tôi muốn <việc>, để <lợi ích>", kèm acceptance criteria và story point. Lấy từ persona và JTBD của phần 1.
@@ -59,8 +60,8 @@ Thắng:
 ### Ngày 2 (09/12): sản phẩm và chất lượng code
 
 Khoa:
-- Issue + PR: viết `.github/workflows/backend-tests.yml` chạy `python manage.py test` với service Postgres, cấu hình giống `docker-compose.yml`.
-- Thêm một bước kiểm tra `GEMINI_API_KEY` trong `.env.example` phải để trống. Bước này giảm rủi ro R2 (lộ key).
+- Issue + PR: viết `.github/workflows/frontend-build.yml` kiểm tra kiểu (`tsc --noEmit`) và chạy `npm run build` khi PR có sửa `frontend/`.
+- Issue + PR: viết `docs/process/definition-of-done.md`: điều kiện xong cho issue, PR và cả sprint, mỗi dòng kiểm được.
 
 Thắng:
 - Issue + PR: viết `backend/apps/subjects/tests.py`, vì app này chưa có test. Khoảng 3 đến 4 test: tạo subject, xem danh sách, không xem được subject của người khác.
@@ -72,7 +73,9 @@ Trung:
 
 Khoa:
 - Issue + PR: thêm lệnh `python manage.py report_metrics` in số đếm từ database: số study set mỗi người, số mã chia sẻ đã tạo và đã dùng, số thách đấu đã tạo và đã xong.
+- Viết test cho lệnh này trong cùng PR: tạo vài dữ liệu mẫu rồi kiểm số in ra.
 - Các số này điền vào trang Child Stories & Analytics và Measuring Success.
+- Issue + PR: viết `docs/process/team-charter.md` theo khoá Managing an Agile Team: mục tiêu nhóm, vai trò, thực hành Agile đang dùng, cách ra quyết định, giờ làm việc và kênh liên lạc.
 
 Thắng:
 - Issue + PR: viết `docs/diagrams/architecture.md` (Next.js gọi Django REST, Django dùng PostgreSQL và gọi Gemini), thêm một sequence diagram cho luồng tạo study set rồi Gemini sinh flashcard.
@@ -94,6 +97,7 @@ Ghi đúng những gì đã xảy ra. Có ít người thử hơn dự kiến th
 
 Khoa làm thêm:
 - Chạy `report_metrics` sau buổi thử (chạy từ nhánh của mình nếu PR ngày 3 chưa merge), lưu kết quả vào `docs/metrics/metrics-2026-12-11.md` qua một PR.
+- Issue + PR: viết script đọc issue của milestone bằng `gh`, tính story point còn lại theo ngày và velocity, xuất ra `docs/metrics/burndown.md`.
 
 ### Ngày 5 (12/12): Review và Retrospective
 
@@ -106,7 +110,8 @@ Trung:
 Khoa:
 - Mở 1 issue "Retro Sprint 6". Mỗi người comment 3 dòng: giữ lại, bỏ đi, thử mới.
 - Viết `docs/sprints/sprint-6-retro.md` từ các comment đó. Ai chưa comment thì ghi "chưa có ý kiến", không chờ.
-- Vẽ lại burndown và velocity bằng số issue và story point thật của Sprint 6.
+- Vẽ lại burndown và velocity bằng số issue và story point thật của Sprint 6 (chạy script ngày 4).
+- Thêm vào retro một bảng số liệu PR: tổng số PR, số PR có review, số PR "merge không review", thời gian trung bình từ lúc mở đến lúc merge.
 
 ## Báo cáo dùng được gì từ sprint này
 
