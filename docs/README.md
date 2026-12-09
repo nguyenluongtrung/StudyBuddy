@@ -28,7 +28,8 @@ Thư mục nào chưa có file thì sẽ được tạo trong PR đầu tiên th
 | `product/personas-jtbd.md` | Persona, JTBD, positioning statement | Ngày 2 Sprint 6 |
 | `diagrams/architecture.md` | Kiến trúc và luồng sinh flashcard | Ngày 3 Sprint 6 |
 | `usability/usability-test.md` | Kịch bản thử với người dùng | Ngày 3 Sprint 6 |
-| `metrics/metrics-2026-12-11.md` | Số liệu sau buổi thử | Ngày 4 Sprint 6 |
+| [metrics/metrics-2026-12-10.md](metrics/metrics-2026-12-10.md) | Số liệu `report_metrics` sau walkthrough (database ở máy, chưa phải người dùng thật) | Đã có |
+| [usability/walkthrough-2026-12-10.md](usability/walkthrough-2026-12-10.md) | Walkthrough 4 nhiệm vụ theo vai persona, thử nội bộ | Đã có |
 | `sprints/sprint-6-review.md` | Sprint Review | Ngày 5 Sprint 6 |
 | `sprints/sprint-6-retro.md` | Retrospective | Ngày 5 Sprint 6 |
 
