@@ -22,7 +22,7 @@ Thư mục nào chưa có file thì sẽ được tạo trong PR đầu tiên th
 |---|---|---|
 | [sprints/sprint-6-plan.md](sprints/sprint-6-plan.md) | Kế hoạch Sprint 6 (08/12 đến 12/12/2026) | Đã có |
 | [process/definition-of-done.md](process/definition-of-done.md) | Definition of Done của nhóm | Đã có |
-| `process/team-charter.md` | Team charter: mục tiêu, vai trò, cách làm việc | Ngày 3 Sprint 6 |
+| [process/team-charter.md](process/team-charter.md) | Team charter: mục tiêu, vai trò, cách làm việc | Đã có |
 | `metrics/burndown.md` | Burndown và velocity tính từ issue trên GitHub | Ngày 4 Sprint 6 |
 | [diagrams/erd.md](diagrams/erd.md) | ERD các model backend | Đã có |
 | `product/personas-jtbd.md` | Persona, JTBD, positioning statement | Ngày 2 Sprint 6 |
