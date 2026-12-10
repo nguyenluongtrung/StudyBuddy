@@ -32,7 +32,7 @@ Thư mục nào chưa có file thì sẽ được tạo trong PR đầu tiên th
 | [usability/walkthrough-2026-12-10.md](usability/walkthrough-2026-12-10.md) | Walkthrough 4 nhiệm vụ theo vai persona, thử nội bộ | Đã có |
 | [metrics/pr-stats.md](metrics/pr-stats.md) | Số liệu PR của sprint, sinh bằng `python scripts/pr_stats.py` | Đã có |
 | `sprints/sprint-6-review.md` | Sprint Review | Ngày 5 Sprint 6 |
-| `sprints/sprint-6-retro.md` | Retrospective | Ngày 5 Sprint 6 |
+| [sprints/sprint-6-retro.md](sprints/sprint-6-retro.md) | Retrospective: số liệu sprint, ý kiến từng người | Đã có (chờ ý kiến trong #46) |
 
 Thêm file mới thì thêm một dòng vào bảng trên trong cùng PR.
 
