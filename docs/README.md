@@ -30,6 +30,7 @@ Thư mục nào chưa có file thì sẽ được tạo trong PR đầu tiên th
 | `usability/usability-test.md` | Kịch bản thử với người dùng | Ngày 3 Sprint 6 |
 | [metrics/metrics-2026-12-10.md](metrics/metrics-2026-12-10.md) | Số liệu `report_metrics` sau walkthrough (database ở máy, chưa phải người dùng thật) | Đã có |
 | [usability/walkthrough-2026-12-10.md](usability/walkthrough-2026-12-10.md) | Walkthrough 4 nhiệm vụ theo vai persona, thử nội bộ | Đã có |
+| [metrics/pr-stats.md](metrics/pr-stats.md) | Số liệu PR của sprint, sinh bằng `python scripts/pr_stats.py` | Đã có |
 | `sprints/sprint-6-review.md` | Sprint Review | Ngày 5 Sprint 6 |
 | `sprints/sprint-6-retro.md` | Retrospective | Ngày 5 Sprint 6 |
 
