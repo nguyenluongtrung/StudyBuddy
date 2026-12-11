@@ -26,7 +26,7 @@ Thư mục nào chưa có file thì sẽ được tạo trong PR đầu tiên th
 | [metrics/burndown.md](metrics/burndown.md) | Burndown và velocity, sinh bằng `python scripts/burndown.py` | Đã có |
 | [diagrams/erd.md](diagrams/erd.md) | ERD các model backend | Đã có |
 | `product/personas-jtbd.md` | Persona, JTBD, positioning statement | Ngày 2 Sprint 6 |
-| `diagrams/architecture.md` | Kiến trúc và luồng sinh flashcard | Ngày 3 Sprint 6 |
+| [diagrams/architecture.md](diagrams/architecture.md) | Kiến trúc và luồng sinh flashcard | Đã có |
 | `usability/usability-test.md` | Kịch bản thử với người dùng | Ngày 3 Sprint 6 |
 | [metrics/metrics-2026-12-10.md](metrics/metrics-2026-12-10.md) | Số liệu `report_metrics` sau walkthrough (database ở máy, chưa phải người dùng thật) | Đã có |
 | [usability/walkthrough-2026-12-10.md](usability/walkthrough-2026-12-10.md) | Walkthrough 4 nhiệm vụ theo vai persona, thử nội bộ | Đã có |
