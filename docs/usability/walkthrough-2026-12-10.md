@@ -18,20 +18,20 @@
 
 ## Kết quả từng nhiệm vụ
 
-| # | Nhiệm vụ | Làm được? | Đo được | Vấn đề | Issue |
-|---|---|---|---|---|---|
-| 1 | Đăng ký và đăng nhập | Có | Đăng ký 0,2–0,4 giây | Đăng ký xong bị đưa về trang đăng nhập, phải gõ lại tài khoản | #40 |
-| 2 | Tạo study set từ ghi chú, chờ app sinh flashcard và quiz | Có | Sinh nội dung mất 10,2 giây, ra 7 flashcard và 5 câu hỏi từ ghi chú khoảng 450 ký tự | Người mới phải tạo môn học trước; lúc chờ chỉ có dòng chữ nhỏ ở chân form | #41, #42 |
+| # | Nhiệm vụ | Làm được? | Đo được | Vấn đề |
+|---|---|---|---|---|
+| 1 | Đăng ký và đăng nhập | Có | Đăng ký 0,2–0,4 giây | Đăng ký xong bị đưa về trang đăng nhập, phải gõ lại tài khoản |
+| 2 | Tạo study set từ ghi chú, chờ app sinh flashcard và quiz | Có | Sinh nội dung mất 10,2 giây, ra 7 flashcard và 5 câu hỏi từ ghi chú khoảng 450 ký tự | Người mới phải tạo môn học trước; lúc chờ chỉ có dòng chữ nhỏ ở chân form |
 | 3 | Ôn flashcard một lượt rồi làm một quiz | Có | 7 lượt ôn flashcard đều thành công; quiz 5 câu nộp được | Chưa thấy vấn đề | |
-| 4 | Lấy mã chia sẻ và gửi cho người khác tham gia | Có | Mã 12 ký tự; người nhận tham gia và thấy set | Người nhận phải gõ tay mã, không có link mời; nút tham gia không có trên menu | #43 |
+| 4 | Lấy mã chia sẻ và gửi cho người khác tham gia | Có | Mã 12 ký tự; người nhận tham gia và thấy set | Người nhận phải gõ tay mã, không có link mời; nút tham gia không có trên menu |
 
 Cả 4 nhiệm vụ đều làm xong được. Các vấn đề nằm ở số bước và ở phản hồi khi chờ, chưa có lỗi chặn người dùng.
 
 ## Giả thuyết cần kiểm với người dùng thật
 
-1. Người dùng mới bỏ cuộc ở bước tạo study set đầu tiên vì phải tạo môn học trước (#41).
-2. Trong 10 giây chờ sinh nội dung, người dùng tưởng app bị treo và bấm lại hoặc rời trang (#42).
-3. Người nhận mã chia sẻ gõ sai hoặc không tìm thấy chỗ nhập mã (#43).
+1. Người dùng mới bỏ cuộc ở bước tạo study set đầu tiên vì phải tạo môn học trước.
+2. Trong 10 giây chờ sinh nội dung, người dùng tưởng app bị treo và bấm lại hoặc rời trang.
+3. Người nhận mã chia sẻ gõ sai hoặc không tìm thấy chỗ nhập mã.
 4. Giao diện toàn tiếng Anh (`<html lang="en">`) làm sinh viên Việt Nam chậm hơn ở các nhiệm vụ trên. Chưa ghi issue, chờ kết quả với người thật.
 
 ## Usability test với người dùng thật
